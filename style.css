@@ -1,0 +1,105 @@
+html.wa-blur-master * {
+  transition: filter 0.15s ease-in-out;
+}
+
+/* =========================================================
+   1. BLUR PESAN TEKS (TEXT-SHADOW: HALUS & HANYA PADA HURUF)
+   ========================================================= */
+html.wa-blur-text #main .selectable-text,
+html.wa-blur-text #main .selectable-text span,
+html.wa-blur-text #pane-side [role="row"] > div > div > div:nth-child(2) > div:nth-child(2),
+html.wa-blur-text #pane-side [role="row"] > div > div > div:nth-child(2) > div:nth-child(2) span,
+html.wa-blur-text #pane-side [role="listitem"] > div > div > div:nth-child(2) > div:nth-child(2),
+html.wa-blur-text #pane-side [role="listitem"] > div > div > div:nth-child(2) > div:nth-child(2) span,
+html.wa-blur-text #pane-side span[dir="ltr"],
+html.wa-blur-text #pane-side span[dir="auto"]:not([title]),
+html.wa-blur-text #main footer [contenteditable="true"],
+html.wa-blur-text #main footer [contenteditable="true"] span {
+  filter: none !important;
+  color: transparent !important;
+  text-shadow: 0 0 calc(var(--wa-blur-size, 6px) * 1.4) rgba(233, 237, 239, 0.85) !important;
+  transition: text-shadow 0.15s ease-in-out, color 0.15s ease-in-out !important;
+}
+
+/* Penyesuaian warna bayangan teks jika WhatsApp Web memakai Tema Terang (Light Mode) */
+html.wa-blur-text body:not(.dark) #main .selectable-text,
+html.wa-blur-text body:not(.dark) #main .selectable-text span,
+html.wa-blur-text body:not(.dark) #pane-side [role="row"] > div > div > div:nth-child(2) > div:nth-child(2),
+html.wa-blur-text body:not(.dark) #pane-side [role="row"] > div > div > div:nth-child(2) > div:nth-child(2) span,
+html.wa-blur-text body:not(.dark) #pane-side span[dir="ltr"],
+html.wa-blur-text body:not(.dark) #pane-side span[dir="auto"]:not([title]),
+html.wa-blur-text body:not(.dark) #main footer [contenteditable="true"] {
+  text-shadow: 0 0 calc(var(--wa-blur-size, 6px) * 1.4) rgba(17, 27, 33, 0.85) !important;
+}
+
+/* Kembalikan warna teks asli secara instan saat kursor menyentuh gelembung pesan */
+html.wa-blur-text.wa-unblur-hover #main .selectable-text:hover,
+html.wa-blur-text.wa-unblur-hover #main .selectable-text:hover span,
+html.wa-blur-text.wa-unblur-hover #pane-side [role="row"]:hover > div > div > div:nth-child(2) > div:nth-child(2),
+html.wa-blur-text.wa-unblur-hover #pane-side [role="row"]:hover > div > div > div:nth-child(2) > div:nth-child(2) span,
+html.wa-blur-text.wa-unblur-hover #pane-side [role="listitem"]:hover > div > div > div:nth-child(2) > div:nth-child(2),
+html.wa-blur-text.wa-unblur-hover #pane-side [role="listitem"]:hover > div > div > div:nth-child(2) > div:nth-child(2) span,
+html.wa-blur-text.wa-unblur-hover #pane-side [role="row"]:hover span[dir="ltr"],
+html.wa-blur-text.wa-unblur-hover #pane-side [role="row"]:hover span[dir="auto"]:not([title]),
+html.wa-blur-text.wa-unblur-hover #main footer [contenteditable="true"]:hover,
+html.wa-blur-text.wa-unblur-hover #main footer [contenteditable="true"]:hover span {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+
+/* =========================================================
+   2. BLUR NAMA & FOTO PROFIL (Termasuk Nama & Avatar Pengirim di Grup)
+   ========================================================= */
+html.wa-blur-name #pane-side span[title],
+html.wa-blur-name #pane-side img,
+html.wa-blur-name #pane-side svg:has(image),
+html.wa-blur-name #pane-side canvas,
+html.wa-blur-name #main header span[title],
+html.wa-blur-name #main header span[dir="auto"],
+html.wa-blur-name #main header img,
+html.wa-blur-name #main header svg:has(image),
+html.wa-blur-name #main header canvas,
+/* Foto profil kecil & nama pengirim di dalam bubble chat grup */
+html.wa-blur-name #main [role="row"] > div > div > img,
+html.wa-blur-name #main [role="row"] div[role="button"] > span[dir="auto"],
+html.wa-blur-name #main [role="row"] div[role="button"] > span[aria-label] {
+  filter: blur(var(--wa-blur-size, 6px)) !important;
+}
+
+html.wa-blur-name.wa-unblur-hover #pane-side span[title]:hover,
+html.wa-blur-name.wa-unblur-hover #pane-side img:hover,
+html.wa-blur-name.wa-unblur-hover #pane-side svg:has(image):hover,
+html.wa-blur-name.wa-unblur-hover #pane-side canvas:hover,
+html.wa-blur-name.wa-unblur-hover #main header span[title]:hover,
+html.wa-blur-name.wa-unblur-hover #main header span[dir="auto"]:hover,
+html.wa-blur-name.wa-unblur-hover #main header img:hover,
+html.wa-blur-name.wa-unblur-hover #main header svg:has(image):hover,
+html.wa-blur-name.wa-unblur-hover #main header canvas:hover,
+html.wa-blur-name.wa-unblur-hover #main [role="row"] > div > div > img:hover,
+html.wa-blur-name.wa-unblur-hover #main [role="row"] div[role="button"] > span[dir="auto"]:hover,
+html.wa-blur-name.wa-unblur-hover #main [role="row"] div[role="button"] > span[aria-label]:hover {
+  filter: blur(0px) !important;
+}
+
+/* =========================================================
+   3. BLUR MEDIA & DOKUMEN (Foto, Video, Stiker, File PDF/XLSX/DOCX)
+   ========================================================= */
+html.wa-blur-media #main [role="row"] img,
+html.wa-blur-media #main [role="row"] video,
+html.wa-blur-media #main [role="row"] canvas,
+/* Kotak lampiran file/dokumen (nama file, ukuran, & ikon file) */
+html.wa-blur-media #main [role="row"] div[title*="."],
+html.wa-blur-media #main [role="row"] span[title*="."],
+html.wa-blur-media #main [role="row"] div[role="button"]:has(span[title*="."]) {
+  filter: blur(var(--wa-media-blur-size, 12px)) !important;
+}
+
+/* Jelas saat disentuh kursor (hover) */
+html.wa-blur-media.wa-unblur-hover #main [role="row"] img:hover,
+html.wa-blur-media.wa-unblur-hover #main [role="row"] video:hover,
+html.wa-blur-media.wa-unblur-hover #main [role="row"] canvas:hover,
+html.wa-blur-media.wa-unblur-hover #main [role="row"] div[title*="."]:hover,
+html.wa-blur-media.wa-unblur-hover #main [role="row"] span[title*="."]:hover,
+html.wa-blur-media.wa-unblur-hover #main [role="row"] div[role="button"]:has(span[title*="."]):hover {
+  filter: blur(0px) !important;
+}

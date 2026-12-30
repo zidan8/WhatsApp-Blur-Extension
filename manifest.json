@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Web Blur Beta",
+  "version": "0.0.1",
+  "description": "Privasi WhatsApp Web lengkap dengan pengaturan intensitas blur dan pintasan cepat.",
+  "icons": {
+    "16": "icon128.png",
+    "48": "icon128.png",
+    "128": "icon128.png"
+  },
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon128.png",
+      "48": "icon128.png",
+      "128": "icon128.png"
+    }
+  },
+  "commands": {
+    "toggle-blur": {
+      "suggested_key": {
+        "default": "Alt+X"
+      },
+      "description": "Nyalakan atau matikan semua blur"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "css": ["style.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
