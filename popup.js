@@ -1,43 +1,45 @@
-const toggles = ['text', 'name', 'media', 'hover'];
-const masterEl = document.getElementById('master');
-const intensityEl = document.getElementById('intensity');
-const intensityVal = document.getElementById('intensity-val');
+const DEFAULTS = { master: true, text: true, inputBox: false, name: true, media: true, hover: true, intensity: 6 };
+const subToggles = ['text', 'inputBox', 'name', 'media', 'hover'];
 
-function updateUIState(isMasterOn) {
-  document.querySelectorAll('.sub-option').forEach((row) => {
-    row.classList.toggle('disabled', !isMasterOn);
+function render(data) {
+  const state = { ...DEFAULTS, ...data };
+  document.getElementById('master').checked = state.master;
+
+  subToggles.forEach((key) => {
+    const el = document.getElementById(key);
+    el.checked = state[key];
+    el.disabled = !state.master;
+    el.closest('.sub-option').classList.toggle('disabled', !state.master);
   });
+
+  const slider = document.getElementById('intensity');
+  slider.value = state.intensity;
+  slider.disabled = !state.master;
+  slider.closest('.sub-option').classList.toggle('disabled', !state.master);
+  document.getElementById('intensity-val').textContent = `${state.intensity}px`;
 }
 
-chrome.storage.local.get(['master', ...toggles, 'intensity'], (data) => {
-  const isMasterOn = data.master !== undefined ? data.master : true;
-  masterEl.checked = isMasterOn;
-
-  toggles.forEach((key) => {
-    document.getElementById(key).checked = data[key] !== undefined ? data[key] : true;
-  });
-
-  const savedIntensity = data.intensity || 6;
-  intensityEl.value = savedIntensity;
-  intensityVal.textContent = `${savedIntensity}px`;
-
-  updateUIState(isMasterOn);
+chrome.storage.local.get(Object.keys(DEFAULTS), render);
+chrome.storage.onChanged.addListener(() => {
+  chrome.storage.local.get(Object.keys(DEFAULTS), render);
 });
 
-masterEl.addEventListener('change', (e) => {
-  const isMasterOn = e.target.checked;
-  updateUIState(isMasterOn);
-  chrome.storage.local.set({ master: isMasterOn });
+document.getElementById('master').addEventListener('change', (e) => {
+  chrome.storage.local.set({ master: e.target.checked });
 });
 
-toggles.forEach((key) => {
+subToggles.forEach((key) => {
   document.getElementById(key).addEventListener('change', (e) => {
     chrome.storage.local.set({ [key]: e.target.checked });
   });
 });
 
-intensityEl.addEventListener('input', (e) => {
-  const val = e.target.value;
-  intensityVal.textContent = `${val}px`;
-  chrome.storage.local.set({ intensity: Number(val) });
+document.getElementById('intensity').addEventListener('input', (e) => {
+  const val = Number(e.target.value);
+  document.getElementById('intensity-val').textContent = `${val}px`;
+  chrome.storage.local.set({ intensity: val });
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  chrome.storage.local.set(DEFAULTS);
 });

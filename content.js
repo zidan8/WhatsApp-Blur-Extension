@@ -1,25 +1,22 @@
-const keys = ['master', 'text', 'name', 'media', 'hover', 'intensity'];
+const DEFAULTS = { master: true, text: true, inputBox: false, name: true, media: true, hover: true, intensity: 6 };
 
-function applySettings(settings) {
+function applySettings(raw) {
+  const s = { ...DEFAULTS, ...raw };
   const root = document.documentElement;
   if (!root) return;
 
-  const isMasterOn = settings.master !== false;
-  const intensity = settings.intensity || 6;
+  root.style.setProperty('--wa-blur-size', `${s.intensity}px`);
+  root.style.setProperty('--wa-media-blur-size', `${s.intensity * 2}px`);
 
-  root.style.setProperty('--wa-blur-size', `${intensity}px`);
-  root.style.setProperty('--wa-media-blur-size', `${intensity * 2}px`);
-
-  root.classList.toggle('wa-blur-master', isMasterOn);
-  root.classList.toggle('wa-blur-text', isMasterOn && settings.text !== false);
-  root.classList.toggle('wa-blur-name', isMasterOn && settings.name !== false);
-  root.classList.toggle('wa-blur-media', isMasterOn && settings.media !== false);
-  root.classList.toggle('wa-unblur-hover', settings.hover !== false);
+  root.classList.toggle('wa-blur-master', s.master);
+  root.classList.toggle('wa-blur-text', s.master && s.text);
+  root.classList.toggle('wa-blur-input', s.master && s.inputBox);
+  root.classList.toggle('wa-blur-name', s.master && s.name);
+  root.classList.toggle('wa-blur-media', s.master && s.media);
+  root.classList.toggle('wa-unblur-hover', s.hover);
 }
 
-function sync() {
-  chrome.storage.local.get(keys, applySettings);
-}
-
-sync();
-chrome.storage.onChanged.addListener(sync);
+chrome.storage.local.get(Object.keys(DEFAULTS), applySettings);
+chrome.storage.onChanged.addListener(() => {
+  chrome.storage.local.get(Object.keys(DEFAULTS), applySettings);
+});

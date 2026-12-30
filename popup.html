@@ -1,142 +1,57 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <style>
-    :root {
-      --bg: #ffffff;
-      --text: #111b21;
-      --subtext: #667781;
-      --border: #e9edef;
-      --accent: #00a884;
-      --card: #f0f2f5;
-    }
+    :root { --bg: #fff; --text: #111b21; --sub: #667781; --border: #e9edef; --accent: #00a884; --card: #f0f2f5; }
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111b21;
-        --text: #e9edef;
-        --subtext: #8696a0;
-        --border: #222e35;
-        --accent: #00a884;
-        --card: #202c33;
-      }
+      :root { --bg: #111b21; --text: #e9edef; --sub: #8696a0; --border: #222e35; --accent: #00a884; --card: #202c33; }
     }
-    body {
-      width: 260px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 14px;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .header h3 { margin: 0; font-size: 15px; font-weight: 600; }
-    .badge {
-      font-size: 10px;
-      background: var(--card);
-      color: var(--subtext);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 13px;
-      transition: opacity 0.2s;
-    }
-    .master-box {
-      background: var(--card);
-      padding: 10px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-    .sub-option.disabled {
-      opacity: 0.45;
-      pointer-events: none;
-    }
-    /* Toggle Switch CSS */
-    .switch { position: relative; display: inline-block; width: 38px; height: 20px; }
+    body { width: 265px; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 14px; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+    .header h3 { margin: 0; font-size: 14px; }
+    .badge { font-size: 11px; background: var(--card); color: var(--sub); padding: 2px 6px; border-radius: 4px; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; font-size: 13px; }
+    .master-box { background: var(--card); padding: 10px; border-radius: 8px; margin-bottom: 14px; font-weight: 600; }
+    .sub-option.disabled { opacity: 0.45; }
+    .switch { position: relative; display: inline-block; width: 36px; height: 20px; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; cursor: pointer; inset: 0;
-      background-color: #8696a0; border-radius: 20px; transition: .2s;
-    }
-    .slider:before {
-      position: absolute; content: ""; height: 14px; width: 14px;
-      left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: .2s;
-    }
-    input:checked + .slider { background-color: var(--accent); }
-    input:checked + .slider:before { transform: translateX(18px); }
-    /* Range Slider */
+    .switch input:focus-visible + .slider { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #8696a0; border-radius: 20px; transition: .2s; }
+    .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+    input:checked + .slider { background: var(--accent); }
+    input:checked + .slider:before { transform: translateX(16px); }
+    input:disabled + .slider { cursor: not-allowed; }
     .range-box { flex-direction: column; align-items: stretch; gap: 6px; }
-    .range-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--subtext); }
-    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .range-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--sub); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .btn-reset { width: 100%; padding: 7px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 6px; cursor: pointer; font-size: 12px; margin-top: 4px; }
+    .btn-reset:hover { border-color: var(--accent); }
   </style>
 </head>
 <body>
   <div class="header">
-    <h3>Whatsapp Web Blur</h3>
-    <span class="badge">Beta</span>
+    <h3>WhatsApp Web Blur</h3>
+    <span class="badge">Alt + X</span>
   </div>
 
   <div class="row master-box">
     <span>Aktifkan Blur</span>
-    <label class="switch">
-      <input type="checkbox" id="master" checked>
-      <span class="slider"></span>
-    </label>
+    <label class="switch"><input type="checkbox" id="master"><span class="slider"></span></label>
   </div>
 
-  <div class="row sub-option">
-    <span>Pesan Teks</span>
-    <label class="switch">
-      <input type="checkbox" id="text" checked>
-      <span class="slider"></span>
-    </label>
-  </div>
-
-  <div class="row sub-option">
-    <span>Nama & Foto Profil</span>
-    <label class="switch">
-      <input type="checkbox" id="name" checked>
-      <span class="slider"></span>
-    </label>
-  </div>
-
-  <div class="row sub-option">
-    <span>Media (Foto/Video/Stiker)</span>
-    <label class="switch">
-      <input type="checkbox" id="media" checked>
-      <span class="slider"></span>
-    </label>
-  </div>
-
-  <div class="row sub-option">
-    <span>Jelas Saat Disentuh Kursor</span>
-    <label class="switch">
-      <input type="checkbox" id="hover" checked>
-      <span class="slider"></span>
-    </label>
-  </div>
+  <div class="row sub-option"><span>Pesan Teks</span><label class="switch"><input type="checkbox" id="text"><span class="slider"></span></label></div>
+  <div class="row sub-option"><span>Kolom Ketik Pesan</span><label class="switch"><input type="checkbox" id="inputBox"><span class="slider"></span></label></div>
+  <div class="row sub-option"><span>Nama & Foto Profil</span><label class="switch"><input type="checkbox" id="name"><span class="slider"></span></label></div>
+  <div class="row sub-option"><span>Media & Dokumen</span><label class="switch"><input type="checkbox" id="media"><span class="slider"></span></label></div>
+  <div class="row sub-option"><span>Jelas Saat Hover</span><label class="switch"><input type="checkbox" id="hover"><span class="slider"></span></label></div>
 
   <div class="row sub-option range-box">
-    <div class="range-header">
-      <span>Ketebalan Blur</span>
-      <span id="intensity-val">6px</span>
-    </div>
+    <div class="range-header"><span>Ketebalan Blur</span><span id="intensity-val">6px</span></div>
     <input type="range" id="intensity" min="2" max="16" value="6">
   </div>
 
+  <button type="button" class="btn-reset" id="resetBtn">Reset ke Default</button>
   <script src="popup.js"></script>
 </body>
 </html>
