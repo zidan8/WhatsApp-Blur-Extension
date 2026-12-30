@@ -1,4 +1,4 @@
-# WhatsApp Web Blur (Beta)
+# WhatsApp Web Blur
 
 Ekstensi Google Chrome dan Microsoft Edge (Manifest V3) untuk mengaburkan isi WhatsApp Web, seperti pesan, nama kontak, foto profil, dan media. Cocok dipakai di tempat umum, ruang kerja terbuka, atau saat berbagi layar.
 
@@ -8,13 +8,16 @@ Ekstensi Google Chrome dan Microsoft Edge (Manifest V3) untuk mengaburkan isi Wh
 
 ## Fitur
 
-- **Blur pesan teks:** mengaburkan pratinjau pesan di daftar chat, isi gelembung pesan, dan kolom ketik pesan.
+- **Blur pesan teks:** mengaburkan pratinjau pesan di daftar chat dan isi gelembung pesan.
+- **Blur kolom ketik (opsional):** mengaburkan teks yang sedang Anda ketik. Fitur ini mati secara default.
 - **Blur nama dan foto profil:** berlaku di sidebar dan header obrolan, termasuk nama pengirim dan avatar di grup.
-- **Blur media:** mengaburkan foto, video, stiker, dan kotak lampiran dokumen di dalam obrolan. Bisa diatur terpisah dari teks.
+- **Blur media dan dokumen:** mengaburkan foto, video, stiker, dan lampiran dokumen di dalam obrolan. Bisa diatur terpisah dari teks.
 - **Master on/off:** satu sakelar untuk menyalakan atau mematikan semua blur.
-- **Pintasan keyboard:** `Alt + X` untuk menyalakan atau mematikan blur kapan saja, bahkan saat fokus ada di tab lain.
-- **Buka blur saat disentuh kursor:** elemen yang diarahkan kursor akan terlihat jelas. Opsi ini bisa dimatikan.
+- **Pintasan keyboard:** `Alt + X` untuk menyalakan atau mematikan blur. Pintasan ini berfungsi selama browser aktif, di tab mana pun.
+- **Indikator di ikon:** badge `ON` (hijau) atau `OFF` (abu-abu) pada ikon ekstensi menunjukkan status blur.
+- **Jelas saat hover:** elemen yang diarahkan kursor akan terlihat jelas. Opsi ini bisa dimatikan.
 - **Ketebalan blur:** bisa diatur dari 2px sampai 16px.
+- **Reset ke default:** mengembalikan semua pengaturan ke nilai awal.
 - **Tema popup mengikuti sistem:** popup tampil terang atau gelap sesuai pengaturan perangkat.
 
 ---
@@ -44,10 +47,12 @@ Jika memperbarui file ekstensi, klik ikon **Reload** pada kartu ekstensi di hala
 |---|---|
 | **Aktifkan Blur** | Sakelar utama. Jika mati, semua blur nonaktif dan opsi lain terkunci. |
 | **Pesan Teks** | Mengaburkan teks pesan dan pratinjau chat. |
+| **Kolom Ketik Pesan** | Mengaburkan teks yang sedang diketik. Default: mati. |
 | **Nama & Foto Profil** | Mengaburkan nama kontak dan avatar. |
-| **Media (Foto/Video/Stiker)** | Mengaburkan media dan lampiran dokumen di dalam obrolan. |
-| **Jelas Saat Disentuh Kursor** | Membuka blur pada elemen yang sedang diarahkan kursor. |
+| **Media & Dokumen** | Mengaburkan media dan lampiran dokumen di dalam obrolan. |
+| **Jelas Saat Hover** | Membuka blur pada elemen yang sedang diarahkan kursor. |
 | **Ketebalan Blur** | Mengatur intensitas blur. Media selalu memakai dua kali nilai ini. |
+| **Reset ke Default** | Mengembalikan semua pengaturan ke nilai awal. |
 
 ### Pintasan keyboard
 
@@ -64,7 +69,6 @@ Pintasan bisa diubah di `chrome://extensions/shortcuts` (atau `edge://extensions
 - **Bukan pengaman data.** Teks yang diblur tetap bisa disalin (Ctrl+A, Ctrl+C) atau dibaca dari DOM melalui Developer Tools.
 - **Bergantung pada struktur WhatsApp Web.** Aturan CSS memakai selector yang bisa berubah saat WhatsApp memperbarui tampilannya. Jika suatu elemen tidak lagi diblur, kemungkinan selector perlu diperbarui.
 - **Blur 2px relatif lemah.** Untuk teks besar, nilai rendah masih bisa terbaca. Gunakan nilai yang lebih tinggi jika perlu.
-- **Kolom ketik ikut diblur.** Ini bisa menyulitkan saat mengetik, dan belum ada opsi untuk mengecualikannya.
 - **Hanya untuk `web.whatsapp.com`.** Ekstensi tidak berjalan di situs lain.
 
 ---
@@ -84,10 +88,10 @@ Pintasan bisa diubah di `chrome://extensions/shortcuts` (atau `edge://extensions
 Wa Blur/
 ├── manifest.json     # Konfigurasi ekstensi (Manifest V3), izin, pintasan, dan skrip konten
 ├── popup.html        # Antarmuka popup pengaturan
-├── popup.js          # Membaca dan menyimpan pengaturan ke chrome.storage.local
-├── background.js     # Service worker untuk pintasan Alt + X
+├── popup.js          # Membaca dan menyimpan pengaturan, termasuk tombol reset
+├── background.js     # Service worker: pintasan Alt + X dan pembaruan badge ON/OFF
 ├── content.js        # Menerapkan kelas CSS dan variabel ketebalan ke halaman WhatsApp Web
-├── style.css         # Aturan blur dan efek buka blur saat hover
+├── style.css         # Aturan blur per bagian dan efek buka blur saat hover
 ├── icon128.png       # Ikon ekstensi
 └── README.md         # Dokumentasi
 ```
@@ -95,9 +99,9 @@ Wa Blur/
 ### Cara kerja singkat
 
 1. `popup.js` menyimpan pengaturan ke `chrome.storage.local`.
-2. `content.js` membaca pengaturan tersebut, lalu menambahkan kelas seperti `wa-blur-text` dan `wa-blur-media` ke elemen `<html>`, serta mengatur variabel `--wa-blur-size`.
+2. `content.js` membaca pengaturan tersebut, lalu menambahkan kelas seperti `wa-blur-text`, `wa-blur-input`, dan `wa-blur-media` ke elemen `<html>`, serta mengatur variabel `--wa-blur-size`.
 3. `style.css` menerapkan efek blur berdasarkan kelas tersebut.
-4. `background.js` membalik nilai `master` saat `Alt + X` ditekan. Perubahan itu otomatis diterapkan oleh `content.js` lewat `storage.onChanged`.
+4. `background.js` membalik nilai `master` saat `Alt + X` ditekan, lalu memperbarui badge ikon. Perubahan itu diterapkan ke halaman oleh `content.js` lewat `storage.onChanged`.
 
 ---
 
@@ -111,4 +115,4 @@ Untuk memperbarui selector setelah WhatsApp mengubah tampilannya, periksa elemen
 
 ## Lisensi
 
-Belum ditentukan. Tambahkan file `LICENSE` sebelum proyek dibagikan secara publik.
+Lisensi lengkap ada di file LICENSE.
